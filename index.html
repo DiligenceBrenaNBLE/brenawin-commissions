@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brenawin — Comisiones y TOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  :root {
+    --ink: #2b1a3b;
+    --ink-soft: #5a436f;
+    --lav-050: #fbf8ff;
+    --lav-100: #f4ecfd;
+    --lav-200: #e7d7f8;
+    --lav-300: #d2b8ee;
+    --violet: #8b56c4;
+    --violet-deep: #5a2f8a;
+    --plum: #2f1a42;
+    --rose: #e889ae;
+    --glass: rgba(255, 253, 255, 0.72);
+    --glass-strong: rgba(255, 252, 255, 0.88);
+    --border: rgba(139, 86, 196, 0.24);
+    --shadow: 0 18px 50px rgba(72, 38, 104, 0.16);
+    --shadow-soft: 0 10px 30px rgba(72, 38, 104, 0.10);
+    --radius-lg: 28px;
+    --radius-md: 20px;
+    --paw-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cellipse cx='7' cy='8' rx='2.6' ry='3.5' transform='rotate(-15 7 8)' fill='%237c49a8' stroke='%23fff' stroke-width='1.2'/%3E%3Cellipse cx='12.5' cy='5.5' rx='2.5' ry='3.5' transform='rotate(-5 12.5 5.5)' fill='%237c49a8' stroke='%23fff' stroke-width='1.2'/%3E%3Cellipse cx='18' cy='6.2' rx='2.5' ry='3.5' transform='rotate(10 18 6.2)' fill='%237c49a8' stroke='%23fff' stroke-width='1.2'/%3E%3Cellipse cx='22.2' cy='10.5' rx='2.3' ry='3.2' transform='rotate(24 22.2 10.5)' fill='%237c49a8' stroke='%23fff' stroke-width='1.2'/%3E%3Cpath d='M8.5 16.5c0-3.2 2.8-5.2 6.2-5.2s6.8 2 6.8 5.2c0 3.3-2.6 5.6-6.5 5.6s-6.5-2.3-6.5-5.6Z' fill='%239b66c9' stroke='%23fff' stroke-width='1.3'/%3E%3C/svg%3E") 8 6, auto;
+    --paw-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 28 28'%3E%3Cellipse cx='7' cy='8' rx='2.7' ry='3.6' transform='rotate(-15 7 8)' fill='%23b5659d' stroke='%23fff' stroke-width='1.2'/%3E%3Cellipse cx='12.5' cy='5.5' rx='2.6' ry='3.6' transform='rotate(-5 12.5 5.5)' fill='%23b5659d' stroke='%23fff' stroke-width='1.2'/%3E%3Cellipse cx='18' cy='6.2' rx='2.6' ry='3.6' transform='rotate(10 18 6.2)' fill='%23b5659d' stroke='%23fff' stroke-width='1.2'/%3E%3Cellipse cx='22.2' cy='10.5' rx='2.4' ry='3.3' transform='rotate(24 22.2 10.5)' fill='%23b5659d' stroke='%23fff' stroke-width='1.2'/%3E%3Cpath d='M8.5 16.5c0-3.2 2.8-5.2 6.2-5.2s6.8 2 6.8 5.2c0 3.3-2.6 5.6-6.5 5.6s-6.5-2.3-6.5-5.6Z' fill='%23d47cb8' stroke='%23fff' stroke-width='1.3'/%3E%3C/svg%3E") 8 6, pointer;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 86px;
+  }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    color: var(--ink);
+    background: linear-gradient(160deg, #efe4f7 0%, #dcc6ee 52%, #cbb0e2 100%);
+    overflow-x: hidden;
+    font-family: "Manrope", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    body { cursor: var(--paw-cursor); }
+    a, button, .social, .btn, .shot-btn, .lang-btn { cursor: var(--paw-pointer); }
+  }
+
+  h1, h2, h3, .display {
+    font-family: "Cormorant Garamond", "Didot", "GFS Didot", "Times New Roman", serif;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    color: var(--plum);
+  }
+
+  a { color: inherit; }
+
+  .bg-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: #dcc6ee;
+  }
+
+  .bg-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 1.8s ease;
+    will-change: opacity, transform;
+  }
+
+  .bg-slide.is-active {
+    opacity: 1;
+    animation: bgDrift 11s ease-out both;
+  }
+
+  @keyframes bgDrift {
+    from { transform: scale(1.04); }
+    to { transform: scale(1.13); }
+  }
+
+  .bg-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(250, 246, 255, 0.34) 0%,
+      rgba(247, 240, 255, 0.46) 45%,
+      rgba(240, 228, 250, 0.62) 100%
+    );
+    pointer-events: none;
+  }
+
+  .falling-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -42px;
+    user-select: none;
+    filter: drop-shadow(0 3px 6px rgba(90, 48, 122, 0.18));
+    animation: petalFall linear infinite;
+  }
+
+  .petal--winter {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(155, 114, 207, 0.65);
+  }
+
+  .petal--summer {
+    filter: drop-shadow(0 3px 8px rgba(235, 179, 52, 0.3));
+  }
+
+  @keyframes petalFall {
+    0% { transform: translate3d(0, -36px, 0) rotate(0deg); }
+    50% { transform: translate3d(var(--drift-x, 24px), 52vh, 0) rotate(var(--rot-mid, 160deg)); }
+    100% {
+      transform: translate3d(calc(var(--drift-x, 24px) * -0.65), 108vh, 0) rotate(var(--rot-end, 340deg));
+      opacity: 0.12;
+    }
+  }
+
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    padding: 14px clamp(10px, 3vw, 24px);
+    pointer-events: none;
+  }
+
+  .topbar-inner {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.6vw, 18px);
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: rgba(255, 252, 255, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgba(72, 38, 104, 0.10);
+    transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    max-width: 100%;
+  }
+
+  .topbar.is-scrolled .topbar-inner {
+    background: rgba(255, 252, 255, 0.90);
+    border-color: var(--border);
+    box-shadow: 0 14px 34px rgba(72, 38, 104, 0.18);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding-left: 4px;
+  }
+
+  .brand img {
+    height: 34px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(67, 43, 87, 0.18));
+  }
+
+  .topbar nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .topbar nav::-webkit-scrollbar { display: none; }
+
+  .topbar nav a {
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .topbar nav a:hover,
+  .topbar nav a:focus-visible {
+    background: rgba(139, 86, 196, 0.12);
+    color: var(--violet-deep);
+    outline: none;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    margin-left: 2px;
+    border-radius: 999px;
+    background: rgba(255, 252, 255, 0.55);
+    border: 1px solid rgba(184, 143, 212, 0.42);
+    flex-shrink: 0;
+  }
+
+  .lang-btn {
+    width: 34px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    opacity: 0.62;
+    transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .lang-btn img {
+    width: 24px;
+    height: 16px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    pointer-events: none;
+    box-shadow: 0 1px 4px rgba(47, 26, 66, 0.25);
+  }
+
+  .lang-btn:hover { opacity: 1; transform: translateY(-1px); }
+
+  .lang-btn.is-active {
+    opacity: 1;
+    background: rgba(139, 86, 196, 0.16);
+    box-shadow: inset 0 0 0 1px rgba(139, 86, 196, 0.35);
+  }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 118px clamp(18px, 5vw, 48px) 80px;
+    z-index: 3;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(250, 246, 255, 0.18) 0%,
+      rgba(250, 246, 255, 0.08) 46%,
+      rgba(244, 236, 251, 0.94) 100%
+    );
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 760px;
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    margin-bottom: 22px;
+    border-radius: 999px;
+    background: rgba(255, 252, 255, 0.72);
+    border: 1px solid rgba(184, 143, 212, 0.42);
+    backdrop-filter: blur(10px);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--violet-deep);
+    box-shadow: 0 6px 18px rgba(72, 38, 104, 0.08);
+  }
+
+  .hero-logo-wrap {
+    margin: 0 0 22px;
+    line-height: 0;
+  }
+
+  .hero-logo {
+    display: block;
+    width: clamp(300px, 46vw, 520px);
+    height: auto;
+    filter: drop-shadow(0 14px 28px rgba(47, 26, 66, 0.28));
+  }
+
+  .hero-intro {
+    margin: 0 0 28px;
+    max-width: 620px;
+    font-size: clamp(14.5px, 1.7vw, 16.5px);
+    line-height: 1.8;
+    color: #3c2752;
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #a674cf, #7d47b3);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(90, 47, 138, 0.30);
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(90, 47, 138, 0.38);
+    background: linear-gradient(135deg, #b486dc, #8a53c2);
+    outline: none;
+  }
+
+  .btn-ghost {
+    background: rgba(255, 252, 255, 0.66);
+    border-color: rgba(184, 143, 212, 0.5);
+    color: var(--violet-deep);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px rgba(72, 38, 104, 0.08);
+  }
+
+  .btn-ghost:hover,
+  .btn-ghost:focus-visible {
+    transform: translateY(-2px);
+    background: rgba(255, 252, 255, 0.9);
+    box-shadow: 0 10px 24px rgba(72, 38, 104, 0.16);
+    outline: none;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--violet-deep);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+
+  .scroll-hint i {
+    font-size: 13px;
+    animation: bounce 1.8s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  .content {
+    position: relative;
+    z-index: 3;
+    width: min(1040px, 100%);
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 32px) clamp(60px, 10vh, 100px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(56px, 8vw, 104px);
+  }
+
+  .section {
+    position: relative;
+  }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: clamp(20px, 3vw, 30px);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--violet);
+  }
+
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(139, 86, 196, 0.45));
+  }
+
+  .eyebrow::after {
+    background: linear-gradient(90deg, rgba(139, 86, 196, 0.45), transparent);
+  }
+
+  .section h2 {
+    margin: 8px 0 10px;
+    font-size: clamp(34px, 5vw, 52px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.05;
+  }
+
+  .section-sub {
+    margin: 0 auto;
+    max-width: 560px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .glass {
+    background: var(--glass);
+    border: 1px solid rgba(184, 143, 212, 0.38);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .services-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .service {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--glass);
+    border: 1px solid rgba(184, 143, 212, 0.34);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 22px rgba(72, 38, 104, 0.08);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #38234e;
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .service:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 253, 255, 0.86);
+    box-shadow: 0 14px 30px rgba(72, 38, 104, 0.14);
+  }
+
+  .service .flower-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(231, 215, 248, 0.95), rgba(255, 255, 255, 0.8));
+    border: 1px solid rgba(184, 143, 212, 0.4);
+    font-size: 18px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .prices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .price-card {
+    position: relative;
+    padding: 26px 24px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--glass-strong);
+    border: 1px solid rgba(184, 143, 212, 0.42);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .price-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #d9b8f2, #8b56c4, #d9779f);
+  }
+
+  .price-card h3 {
+    margin: 0 0 16px;
+    font-size: clamp(25px, 3vw, 31px);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--violet-deep);
+    line-height: 1.1;
+  }
+
+  .price-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .price-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #36224c;
+  }
+
+  .price-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--violet);
+    font-weight: 700;
+  }
+
+  .price-tag {
+    font-weight: 800;
+    color: var(--violet-deep);
+    white-space: nowrap;
+  }
+
+  .price-note {
+    margin: 16px auto 0;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    opacity: 0.9;
+  }
+
+  .tos-intro {
+    margin: 0 auto 22px;
+    max-width: 720px;
+    padding: 14px 18px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.65;
+    font-weight: 600;
+    color: var(--violet-deep);
+    border-radius: 999px;
+    background: rgba(255, 252, 255, 0.72);
+    border: 1px solid rgba(184, 143, 212, 0.4);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .tos-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .tos-item {
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background: var(--glass);
+    border: 1px solid rgba(184, 143, 212, 0.34);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 24px rgba(72, 38, 104, 0.08);
+    font-size: 13.5px;
+    line-height: 1.68;
+    color: #38234e;
+  }
+
+  .tos-item strong {
+    display: block;
+    margin-bottom: 4px;
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1.15;
+    color: var(--violet-deep);
+  }
+
+  .gallery-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0 18px;
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(25px, 3.2vw, 32px);
+    color: var(--plum);
+    line-height: 1.1;
+  }
+
+  .gallery-subtitle:first-of-type { margin-top: 10px; }
+
+  .gallery-subtitle::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(139, 86, 196, 0.35), transparent);
+  }
+
+  .gallery-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .shot {
+    position: relative;
+    padding: 8px;
+    border-radius: 22px;
+    background: rgba(255, 252, 255, 0.92);
+    border: 1px solid rgba(184, 143, 212, 0.42);
+    box-shadow: 0 12px 30px rgba(72, 38, 104, 0.12);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  }
+
+  .shot:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 46px rgba(72, 38, 104, 0.22);
+  }
+
+  .shot-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid rgba(184, 143, 212, 0.55);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    background: #f4ecfd;
+  }
+
+  .shot:hover img { transform: scale(1.06); }
+
+  .img-error-note {
+    display: none;
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    margin: 0;
+    padding: 5px 8px;
+    border-radius: 10px;
+    background: rgba(255, 242, 247, 0.95);
+    text-align: center;
+    font-size: 10.5px;
+    line-height: 1.2;
+    color: #7a294b;
+    font-weight: 700;
+  }
+
+  .redes-card {
+    text-align: center;
+    padding: clamp(28px, 5vw, 46px) clamp(20px, 4vw, 40px);
+    border-radius: 34px;
+    background: var(--glass-strong);
+    border: 1px solid rgba(184, 143, 212, 0.44);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow);
+    margin-bottom: 10px;
+  }
+
+  .redes-card h2 {
+    margin: 6px 0 8px;
+    font-size: clamp(34px, 5vw, 48px);
+    font-style: italic;
+  }
+
+  .redes-sub {
+    margin: 0 auto 24px;
+    max-width: 520px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 auto;
+  }
+
+  .social {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 252, 255, 0.8);
+    border: 1px solid rgba(184, 143, 212, 0.48);
+    color: var(--violet-deep);
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(72, 38, 104, 0.10);
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .social img {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+    transition: filter 0.25s ease;
+  }
+
+  .social:hover,
+  .social:focus-visible {
+    transform: translateY(-4px) scale(1.04);
+    background: linear-gradient(135deg, #a674cf, #7d47b3);
+    box-shadow: 0 14px 28px rgba(90, 47, 138, 0.32);
+    outline: none;
+  }
+
+  .social:hover img,
+  .social:focus-visible img {
+    filter: brightness(0) invert(1);
+  }
+
+  .footer-mail {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--violet-deep);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(139, 86, 196, 0.45);
+    padding-bottom: 2px;
+  }
+
+  .footer-mail:hover { color: var(--plum); }
+
+  .copyright {
+    margin: 18px 0 0;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0.75;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(30, 15, 44, 0.78);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .lightbox.is-open { display: flex; }
+
+  .lightbox-inner {
+    position: relative;
+    max-width: min(980px, 100%);
+    max-height: 90dvh;
+    padding: 14px;
+    border-radius: 28px;
+    background: rgba(255, 252, 255, 0.96);
+    border: 1px solid rgba(184, 143, 212, 0.7);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  }
+
+  .lightbox-inner img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(90dvh - 60px);
+    border-radius: 18px;
+    object-fit: contain;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: #8d58ba;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    cursor: pointer;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 860px) {
+    .prices-grid { grid-template-columns: 1fr; }
+    .tos-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 780px) {
+    .gallery-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .brand img { height: 28px; }
+    .topbar nav a { font-size: 10px; padding: 7px 9px; }
+    .lang-btn { width: 30px; height: 24px; }
+    .lang-btn img { width: 20px; height: 14px; }
+    .hero { padding-top: 100px; }
+    .hero-actions { flex-direction: column; width: 100%; }
+    .hero-actions .btn { width: 100%; }
+    .tos-intro { border-radius: 22px; }
+    .social { width: 48px; height: 48px; }
+  }
+
+  @media (max-width: 540px) {
+    .gallery-wrap { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 860px) {
+    .topbar-inner,
+    .service,
+    .price-card,
+    .tos-intro,
+    .tos-item,
+    .redes-card,
+    .glass,
+    .hero-pill,
+    .btn-ghost {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .price-card,
+    .tos-item,
+    .service,
+    .redes-card {
+      background: rgba(255, 252, 255, 0.94);
+    }
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    body, a, button, .social, .btn, .shot-btn, .lang-btn { cursor: auto !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-stage" aria-hidden="true">
+  <div class="bg-slide is-active" id="bgSlideA"></div>
+  <div class="bg-slide" id="bgSlideB"></div>
+  <div class="bg-veil"></div>
+</div>
+
+<div class="falling-layer" id="fallingLayer" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="Brenawin — inicio" data-i18n-aria="topbar.homeAria">
+      <img src="LOGO.webp" alt="Brenawin">
+    </a>
+    <nav aria-label="Secciones" data-i18n-aria="topbar.navAria">
+      <a href="#que-hago" data-i18n="nav.queHago">Lo que hago</a>
+      <a href="#precios" data-i18n="nav.precios">Precios</a>
+      <a href="#tos" data-i18n="nav.tos">TOS</a>
+      <a href="#ejemplos" data-i18n="nav.ejemplos">Ejemplos</a>
+      <a href="#redes" data-i18n="nav.redes">Redes</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" class="lang-btn" data-lang="es" aria-label="Español" title="Español">
+        <img src="https://flagcdn.com/w40/es.png" alt="">
+      </button>
+      <button type="button" class="lang-btn" data-lang="en" aria-label="English" title="English">
+        <img src="https://flagcdn.com/w40/us.png" alt="">
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <span class="hero-pill" data-i18n="hero.pill">Ilustración &amp; comisiones</span>
+      <h1 class="hero-logo-wrap">
+        <img src="LOGO.webp" alt="Brenawin" class="hero-logo">
+      </h1>
+      <p class="hero-intro" data-i18n="hero.intro">
+        ¡Hola! Dibujo desde niña y El Rey León fue mi gran inspiración para empezar. Cuando tengo tiempo libre disfruto haciendo cómics cortos, sobre todo con dinámicas entre humanos y hombres bestia u otras especies, explorando las historias y vínculos que surgen entre los personajes.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#precios"><span data-i18n="hero.btnPrecios">Ver precios</span> <i class="fa-solid fa-arrow-down"></i></a>
+        <a class="btn btn-ghost" href="#ejemplos" data-i18n="hero.btnEjemplos">Ver ejemplos</a>
+        <a class="btn btn-ghost" href="#tos" data-i18n="hero.btnTos">Leer TOS</a>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#que-hago" aria-label="Bajar a la siguiente sección" data-i18n-aria="hero.scrollAria">
+      <span data-i18n="hero.scroll">Desliza</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </a>
+  </section>
+
+  <div class="content">
+    <section id="que-hago" class="section reveal">
+      <div class="section-head">
+        <span class="eyebrow">01</span>
+        <h2 data-i18n="sec1.h2">Lo que hago</h2>
+        <p class="section-sub" data-i18n="sec1.sub">Formatos, especies y estilos disponibles para tu encargo.</p>
+      </div>
+      <ul class="services-grid">
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌺</span><span data-i18n="svc.1">Headshots</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌷</span><span data-i18n="svc.2">Busts</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌺</span><span data-i18n="svc.3">Half-Body</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌷</span><span data-i18n="svc.4">Full-Body</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌺</span><span data-i18n="svc.5">Couples</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌷</span><span data-i18n="svc.6">Stickers (Chibi)</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌺</span><span data-i18n="svc.7">Cómic / Manga B&amp;N</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌷</span><span data-i18n="svc.8">Humanos (anime o semirrealista)</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌺</span><span data-i18n="svc.9">Furry / anthro</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌷</span><span data-i18n="svc.10">Feral / animales (animado o semirrealista)</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌺</span><span data-i18n="svc.11">Criaturas</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌷</span><span data-i18n="svc.12">Pokémon</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌺</span><span data-i18n="svc.13">Fondos (paisajes, etc.)</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌷</span><span data-i18n="svc.14">NSFW (+18)</span></li>
+        <li class="service"><span class="flower-icon" aria-hidden="true">🌺</span><span data-i18n="svc.15">Estilos adaptables</span></li>
+      </ul>
+    </section>
+
+    <section id="precios" class="section reveal">
+      <div class="section-head">
+        <span class="eyebrow">02</span>
+        <h2 data-i18n="sec2.h2">Lista de precios</h2>
+        <p class="section-sub" data-i18n="sec2.sub">Tarifas claras para ilustración a color y estilo blanco y negro.</p>
+      </div>
+      <div class="prices-grid">
+        <div class="price-card">
+          <h3 data-i18n="price.full.title">Full render</h3>
+          <ul class="price-list">
+            <li data-i18n="price.full.1">Headshot: <span class="price-tag">$8</span> | Adding character: <span class="price-tag">$7</span></li>
+            <li data-i18n="price.full.2">Bust: <span class="price-tag">$12</span> | Adding character: <span class="price-tag">$6</span></li>
+            <li data-i18n="price.full.3">Half-Body: <span class="price-tag">$15</span> | Adding character: <span class="price-tag">$10</span></li>
+            <li data-i18n="price.full.4">Full-body: <span class="price-tag">$20</span> | Adding character: <span class="price-tag">$12</span> (couple NSFW <span class="price-tag">$32</span>)</li>
+            <li data-i18n="price.full.5">Stickers (chibi): <span class="price-tag">$2</span> | Adding character: <span class="price-tag">$2,50</span></li>
+            <li data-i18n="price.full.6">Reference sheet (mínimo 2 full-body): <span class="price-tag">$40</span></li>
+            <li data-i18n="price.full.7">Gif chibi (eyes): <span class="price-tag">$6</span></li>
+          </ul>
+        </div>
+
+        <div class="price-card">
+          <h3 data-i18n="price.bw.title">Estilo blanco y negro (comic / manga)</h3>
+          <ul class="price-list">
+            <li data-i18n="price.bw.1">Headshot: <span class="price-tag">$5</span> | Couple: <span class="price-tag">$10</span> | Adding character: <span class="price-tag">$5</span></li>
+            <li data-i18n="price.bw.2">Half-body: <span class="price-tag">$8</span> | Couple: <span class="price-tag">$14</span> | Adding character: <span class="price-tag">$6</span></li>
+            <li data-i18n="price.bw.3">Full-body: <span class="price-tag">$10</span> | Couple: <span class="price-tag">$18</span> | Adding character: <span class="price-tag">$8</span></li>
+            <li data-i18n="price.bw.4">A full page — 4/5 drawing on 1 page: <span class="price-tag">$15</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="price-note" data-i18n="price.note">Precios en USD.</p>
+    </section>
+
+    <section id="tos" class="section reveal">
+      <div class="section-head">
+        <span class="eyebrow">03</span>
+        <h2 data-i18n="sec3.h2">TOS</h2>
+      </div>
+      <p class="tos-intro" data-i18n="tos.intro">
+        Al encargar una comisión, confirmas que has leído y aceptas todos los términos expuestos a continuación:
+      </p>
+      <ol class="tos-grid">
+        <li class="tos-item" data-i18n="tos.1">
+          <strong>1. Proceso de pago:</strong> Se requiere un pago del 50% una vez aprobado y enviado el boceto para continuar el trabajo. El 50% restante se abonará al finalizar, antes de enviar el resultado final.
+        </li>
+        <li class="tos-item" data-i18n="tos.2">
+          <strong>2. Modificaciones:</strong> Se permiten cambios importantes únicamente durante el proceso del boceto. Por favor, sé claro con lo que buscas, no voy a estar adivinando lo que quieres. Si me pides cambios después de haber coloreado, se te cobrará $1 extra por cada cosa.
+        </li>
+        <li class="tos-item" data-i18n="tos.3">
+          <strong>3. Reembolsos:</strong> No se aceptan devoluciones de dinero una vez pagado el 50% después del boceto. Mi tiempo y esfuerzo invertidos en el desarrollo de un encargo no son reembolsables.
+        </li>
+        <li class="tos-item" data-i18n="tos.4">
+          <strong>4. Política de precios y clientes frecuentes:</strong> Mis precios son fijos, por lo que no aplican rebajas ni descuentos por ser cliente habitual. Sin embargo, como agradecimiento, en tu tercera comisión recibirás un descuento único del 30% sobre la tarifa de mi lista de precios. Incluso, existe la posibilidad de que por simpatía te regale algún chibi o sticker de forma sorpresa.
+        </li>
+        <li class="tos-item" data-i18n="tos.5">
+          <strong>5. Contenido Adulto NSFW:</strong> Si piensas pedir una comisión NSFW, por favor sé responsable y educado. Confirmas que eres mayor de edad y háblame por privado para ver más ejemplos.
+        </li>
+        <li class="tos-item" data-i18n="tos.6">
+          <strong>6. Tiempos de Entrega:</strong> El tiempo puede variar desde mínimo 1 semana hasta un máximo de 4 semanas, depende de la complejidad del dibujo o si el encargo incluye varias ilustraciones. Durante este plazo debe haber buena comunicación, porque si no respondes mis mensajes, no puedo avanzar correctamente. Por mi parte, iré enviando avances y mensajes. ¡POR FAVOR, no meter prisa! Es muy probable que esté trabajando con varias personas a la vez. Si necesitas el dibujo para una fecha concreta, debes comunicarlo antes de empezar el boceto. Si una vez iniciado el proceso sigues metiendo prisa o exiges una entrega urgente, se le aplicará un coste adicional (que varía según el tamaño del dibujo).
+        </li>
+        <li class="tos-item" data-i18n="tos.7">
+          <strong>7. Derechos y uso:</strong> La obra es tanto para uso personal como comercial, usted es libre de hacer lo que quiera. Sin embargo, queda prohibido eliminar mi firma, revender mi dibujo como uno propio, o meter mis dibujos en el entrenamiento de la IA. Como artista, tengo el derecho de publicar estos dibujos con una marca de agua grande, en mis redes o en mi portfolio, a no ser que el dibujo sea muy privado (dímelo si prefieres que sea privado).
+        </li>
+        <li class="tos-item" data-i18n="tos.8">
+          <strong>8. Métodos de pago que acepto:</strong> PayPal (en dólares), Ko-fi, Bizum (únicamente si perteneces a España), tarjetas de juegos (moneda virtual) de Roblox (Robux), y suscripción mensual de VRChat+.
+        </li>
+      </ol>
+    </section>
+
+    <section id="ejemplos" class="section reveal">
+      <div class="section-head">
+        <span class="eyebrow">04</span>
+        <h2 data-i18n="sec4.h2">Ejemplos</h2>
+        <p class="section-sub" data-i18n="sec4.sub">Una selección de trabajos por categoría. Haz clic en cualquier imagen para ampliarla.</p>
+      </div>
+
+      <h3 class="gallery-subtitle" data-i18n="gal.nsfw">NSFW (Color &amp; Manga)</h3>
+      <div class="gallery-wrap">
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="91017.webp" data-alt="NSFW Ejemplo 1">
+            <img src="91017.webp" alt="NSFW Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 91017.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="91018.webp" data-alt="NSFW Ejemplo 2">
+            <img src="91018.webp" alt="NSFW Ejemplo 2" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 91018.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="91019.webp" data-alt="NSFW Ejemplo 3">
+            <img src="91019.webp" alt="NSFW Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 91019.webp</p>
+        </div>
+      </div>
+
+      <h3 class="gallery-subtitle" data-i18n="gal.head">Headshots</h3>
+      <div class="gallery-wrap">
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="43016.webp" data-alt="Headshot Ejemplo 1">
+            <img src="43016.webp" alt="Headshot Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 43016.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="24083.webp" data-alt="Headshot Ejemplo 2">
+            <img src="24083.webp" alt="Headshot Ejemplo 2" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 24083.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="52520.webp" data-alt="Headshot Ejemplo 3">
+            <img src="52520.webp" alt="Headshot Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 52520.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="77017.webp" data-alt="Headshot Ejemplo 4">
+            <img src="77017.webp" alt="Headshot Ejemplo 4" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 77017.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="52511.webp" data-alt="Headshot Ejemplo 5">
+            <img src="52511.webp" alt="Headshot Ejemplo 5" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 52511.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="91040.webp" data-alt="Headshot Ejemplo 6">
+            <img src="91040.webp" alt="Headshot Ejemplo 6" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 91040.webp</p>
+        </div>
+      </div>
+
+      <h3 class="gallery-subtitle" data-i18n="gal.half">Half-Body</h3>
+      <div class="gallery-wrap">
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="IMG_6396.webp" data-alt="Half-Body Ejemplo 1">
+            <img src="IMG_6396.webp" alt="Half-Body Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta IMG_6396.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="IMG_6375.webp" data-alt="Half-Body Ejemplo 2">
+            <img src="IMG_6375.webp" alt="Half-Body Ejemplo 2" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta IMG_6375.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="IMG_6374.webp" data-alt="Half-Body Ejemplo 3">
+            <img src="IMG_6374.webp" alt="Half-Body Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta IMG_6374.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="IMG_6372.webp" data-alt="Half-Body Ejemplo 4">
+            <img src="IMG_6372.webp" alt="Half-Body Ejemplo 4" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta IMG_6372.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="IMG_6181.webp" data-alt="Half-Body Ejemplo 5">
+            <img src="IMG_6181.webp" alt="Half-Body Ejemplo 5" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta IMG_6181.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="IMG_5359.webp" data-alt="Half-Body Ejemplo 6">
+            <img src="IMG_5359.webp" alt="Half-Body Ejemplo 6" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta IMG_5359.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="IMG_4534.webp" data-alt="Half-Body Ejemplo 7">
+            <img src="IMG_4534.webp" alt="Half-Body Ejemplo 7" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta IMG_4534.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="IMG_4533.webp" data-alt="Half-Body Ejemplo 8">
+            <img src="IMG_4533.webp" alt="Half-Body Ejemplo 8" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta IMG_4533.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="52515.webp" data-alt="Half-Body Ejemplo 9">
+            <img src="52515.webp" alt="Half-Body Ejemplo 9" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 52515.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="40536.webp" data-alt="Half-Body Ejemplo 10">
+            <img src="40536.webp" alt="Half-Body Ejemplo 10" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 40536.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="52513.webp" data-alt="Half-Body Ejemplo 11">
+            <img src="52513.webp" alt="Half-Body Ejemplo 11" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 52513.webp</p>
+        </div>
+      </div>
+
+      <h3 class="gallery-subtitle" data-i18n="gal.full">Full-Body</h3>
+      <div class="gallery-wrap">
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="45179.webp" data-alt="Full-Body Ejemplo 1">
+            <img src="45179.webp" alt="Full-Body Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 45179.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="50311.webp" data-alt="Full-Body Ejemplo 2">
+            <img src="50311.webp" alt="Full-Body Ejemplo 2" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 50311.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="40539.webp" data-alt="Full-Body Ejemplo 3">
+            <img src="40539.webp" alt="Full-Body Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 40539.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="40498.webp" data-alt="Full-Body Ejemplo 4">
+            <img src="40498.webp" alt="Full-Body Ejemplo 4" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 40498.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="24078.webp" data-alt="Full-Body Ejemplo 5">
+            <img src="24078.webp" alt="Full-Body Ejemplo 5" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 24078.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="24079.webp" data-alt="Full-Body Ejemplo 6">
+            <img src="24079.webp" alt="Full-Body Ejemplo 6" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 24079.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="68314.webp" data-alt="Full-Body Ejemplo 7">
+            <img src="68314.webp" alt="Full-Body Ejemplo 7" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 68314.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="67844.webp" data-alt="Full-Body Ejemplo 8">
+            <img src="67844.webp" alt="Full-Body Ejemplo 8" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 67844.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="91045.webp" data-alt="Full-Body Ejemplo 9">
+            <img src="91045.webp" alt="Full-Body Ejemplo 9" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 91045.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="72169.webp" data-alt="Full-Body Ejemplo 10">
+            <img src="72169.webp" alt="Full-Body Ejemplo 10" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 72169.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="45413.webp" data-alt="Full-Body Ejemplo 11">
+            <img src="45413.webp" alt="Full-Body Ejemplo 11" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 45413.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="52516.webp" data-alt="Full-Body Ejemplo 12">
+            <img src="52516.webp" alt="Full-Body Ejemplo 12" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 52516.webp</p>
+        </div>
+      </div>
+
+      <h3 class="gallery-subtitle" data-i18n="gal.sticker">Stickers / Chibi</h3>
+      <div class="gallery-wrap">
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="73387.webp" data-alt="Sticker Ejemplo 1">
+            <img src="73387.webp" alt="Sticker Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 73387.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="79651.gif" data-alt="Sticker Animado (GIF)">
+            <img src="79651.gif" alt="Sticker Animado (GIF)" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 79651.gif</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="73389.webp" data-alt="Sticker Ejemplo 3">
+            <img src="73389.webp" alt="Sticker Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 73389.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="84214.webp" data-alt="Sticker Ejemplo 4">
+            <img src="84214.webp" alt="Sticker Ejemplo 4" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 84214.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="82874.webp" data-alt="Sticker Ejemplo 5">
+            <img src="82874.webp" alt="Sticker Ejemplo 5" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 82874.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="81241.webp" data-alt="Sticker Ejemplo 6">
+            <img src="81241.webp" alt="Sticker Ejemplo 6" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 81241.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="40545.webp" data-alt="Sticker Ejemplo 7">
+            <img src="40545.webp" alt="Sticker Ejemplo 7" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 40545.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="74567.webp" data-alt="Sticker Ejemplo 8">
+            <img src="74567.webp" alt="Sticker Ejemplo 8" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 74567.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="73384.webp" data-alt="Sticker Ejemplo 9">
+            <img src="73384.webp" alt="Sticker Ejemplo 9" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 73384.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="79601.webp" data-alt="Sticker Ejemplo 10">
+            <img src="79601.webp" alt="Sticker Ejemplo 10" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 79601.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="81243.webp" data-alt="Sticker Ejemplo 11">
+            <img src="81243.webp" alt="Sticker Ejemplo 11" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 81243.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="73388.webp" data-alt="Sticker Ejemplo 12">
+            <img src="73388.webp" alt="Sticker Ejemplo 12" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 73388.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="75142.webp" data-alt="Sticker Ejemplo 13">
+            <img src="75142.webp" alt="Sticker Ejemplo 13" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 75142.webp</p>
+        </div>
+      </div>
+    </section>
+
+    <footer id="redes" class="redes-card reveal">
+      <span class="eyebrow">05</span>
+      <h2 data-i18n="footer.h2">Redes sociales</h2>
+      <p class="redes-sub" data-i18n="footer.sub">Sígueme o escríbeme por cualquiera de estos medios.</p>
+      <nav class="socials" aria-label="Redes sociales de Brenawin" data-i18n-aria="footer.socialsAria">
+        <a class="social" href="https://discord.com/users/brenawin_nble" target="_blank" rel="noopener noreferrer" aria-label="Discord: brenawin_nble" title="Discord: brenawin_nble">
+          <img src="https://cdn.simpleicons.org/discord/5a2f8a" alt="Discord" loading="lazy">
+        </a>
+        <a class="social" href="https://ko-fi.com/diligence51781" target="_blank" rel="noopener noreferrer" aria-label="Ko-fi" title="Ko-fi">
+          <img src="https://cdn.simpleicons.org/kofi/5a2f8a" alt="Ko-fi" loading="lazy">
+        </a>
+        <a class="social" href="https://www.tiktok.com/@geralt0_?_r=1&amp;_t=ZG-9CZ8V3FwWoB" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+          <img src="https://cdn.simpleicons.org/tiktok/5a2f8a" alt="TikTok" loading="lazy">
+        </a>
+        <a class="social" href="https://www.facebook.com/share/1CaMpEhJ16/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+          <img src="https://cdn.simpleicons.org/facebook/5a2f8a" alt="Facebook" loading="lazy">
+        </a>
+        <a class="social" href="https://www.instagram.com/brenawin_?hvrq=MTF1YmE2MWtrbHZlNA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <img src="https://cdn.simpleicons.org/instagram/5a2f8a" alt="Instagram" loading="lazy">
+        </a>
+        <a class="social" href="https://www.pixiv.net/en/users/118639792" target="_blank" rel="noopener noreferrer" aria-label="Pixiv" title="Pixiv">
+          <img src="https://cdn.simpleicons.org/pixiv/5a2f8a" alt="Pixiv" loading="lazy">
+        </a>
+        <a class="social" href="https://www.roblox.com/es/users/9367375988/profile" target="_blank" rel="noopener noreferrer" aria-label="Roblox" title="Roblox">
+          <img src="https://cdn.simpleicons.org/roblox/5a2f8a" alt="Roblox" loading="lazy">
+        </a>
+        <a class="social" href="https://vrchat.com/home/user/usr_565bfc0b-b405-4446-8af3-d6215ccc2d23" target="_blank" rel="noopener noreferrer" aria-label="VRChat" title="VRChat">
+          <img src="https://cdn.simpleicons.org/vrchat/5a2f8a" alt="VRChat" loading="lazy">
+        </a>
+        <a class="social" href="mailto:cirilladelasnievesleona19@gmail.com" aria-label="Gmail: cirilladelasnievesleona19@gmail.com" title="Gmail: cirilladelasnievesleona19@gmail.com">
+          <img src="https://cdn.simpleicons.org/gmail/5a2f8a" alt="Gmail" loading="lazy">
+        </a>
+      </nav>
+      <a class="footer-mail" href="mailto:cirilladelasnievesleona19@gmail.com">cirilladelasnievesleona19@gmail.com</a>
+      <p class="copyright" data-i18n="footer.copyright">© Brenawin</p>
+    </footer>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" data-i18n-aria="lightbox.aria">
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar" data-i18n-aria="lightbox.close">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+</div>
+
+<script>
+  // ===== IDIOMAS =====
+  const i18n = {
+    es: {
+      title: `Brenawin — Comisiones y TOS`,
+      'topbar.homeAria': `Brenawin — inicio`,
+      'topbar.navAria': `Secciones`,
+      'nav.queHago': `Lo que hago`,
+      'nav.precios': `Precios`,
+      'nav.tos': `TOS`,
+      'nav.ejemplos': `Ejemplos`,
+      'nav.redes': `Redes`,
+      'hero.pill': `Ilustración &amp; comisiones`,
+      'hero.intro': `¡Hola! Dibujo desde niña y El Rey León fue mi gran inspiración para empezar. Cuando tengo tiempo libre disfruto haciendo cómics cortos, sobre todo con dinámicas entre humanos y hombres bestia u otras especies, explorando las historias y vínculos que surgen entre los personajes.`,
+      'hero.btnPrecios': `Ver precios`,
+      'hero.btnEjemplos': `Ver ejemplos`,
+      'hero.btnTos': `Leer TOS`,
+      'hero.scroll': `Desliza`,
+      'hero.scrollAria': `Bajar a la siguiente sección`,
+      'sec1.h2': `Lo que hago`,
+      'sec1.sub': `Formatos, especies y estilos disponibles para tu encargo.`,
+      'svc.1': `Headshots`,
+      'svc.2': `Busts`,
+      'svc.3': `Half-Body`,
+      'svc.4': `Full-Body`,
+      'svc.5': `Couples`,
+      'svc.6': `Stickers (Chibi)`,
+      'svc.7': `Cómic / Manga B&amp;N`,
+      'svc.8': `Humanos (anime o semirrealista)`,
+      'svc.9': `Furry / anthro`,
+      'svc.10': `Feral / animales (animado o semirrealista)`,
+      'svc.11': `Criaturas`,
+      'svc.12': `Pokémon`,
+      'svc.13': `Fondos (paisajes, etc.)`,
+      'svc.14': `NSFW (+18)`,
+      'svc.15': `Estilos adaptables`,
+      'sec2.h2': `Lista de precios`,
+      'sec2.sub': `Tarifas claras para ilustración a color y estilo blanco y negro.`,
+      'price.full.title': `Full render`,
+      'price.full.1': `Headshot: <span class="price-tag">$8</span> | Adding character: <span class="price-tag">$7</span>`,
+      'price.full.2': `Bust: <span class="price-tag">$12</span> | Adding character: <span class="price-tag">$6</span>`,
+      'price.full.3': `Half-Body: <span class="price-tag">$15</span> | Adding character: <span class="price-tag">$10</span>`,
+      'price.full.4': `Full-body: <span class="price-tag">$20</span> | Adding character: <span class="price-tag">$12</span> (couple NSFW <span class="price-tag">$32</span>)`,
+      'price.full.5': `Stickers (chibi): <span class="price-tag">$2</span> | Adding character: <span class="price-tag">$2,50</span>`,
+      'price.full.6': `Reference sheet (mínimo 2 full-body): <span class="price-tag">$40</span>`,
+      'price.full.7': `Gif chibi (eyes): <span class="price-tag">$6</span>`,
+      'price.bw.title': `Estilo blanco y negro (comic / manga)`,
+      'price.bw.1': `Headshot: <span class="price-tag">$5</span> | Couple: <span class="price-tag">$10</span> | Adding character: <span class="price-tag">$5</span>`,
+      'price.bw.2': `Half-body: <span class="price-tag">$8</span> | Couple: <span class="price-tag">$14</span> | Adding character: <span class="price-tag">$6</span>`,
+      'price.bw.3': `Full-body: <span class="price-tag">$10</span> | Couple: <span class="price-tag">$18</span> | Adding character: <span class="price-tag">$8</span>`,
+      'price.bw.4': `A full page — 4/5 drawing on 1 page: <span class="price-tag">$15</span>`,
+      'price.note': `Precios en USD.`,
+      'sec3.h2': `TOS`,
+      'tos.intro': `Al encargar una comisión, confirmas que has leído y aceptas todos los términos expuestos a continuación:`,
+      'tos.1': `<strong>1. Proceso de pago:</strong> Se requiere un pago del 50% una vez aprobado y enviado el boceto para continuar el trabajo. El 50% restante se abonará al finalizar, antes de enviar el resultado final.`,
+      'tos.2': `<strong>2. Modificaciones:</strong> Se permiten cambios importantes únicamente durante el proceso del boceto. Por favor, sé claro con lo que buscas, no voy a estar adivinando lo que quieres. Si me pides cambios después de haber coloreado, se te cobrará $1 extra por cada cosa.`,
+      'tos.3': `<strong>3. Reembolsos:</strong> No se aceptan devoluciones de dinero una vez pagado el 50% después del boceto. Mi tiempo y esfuerzo invertidos en el desarrollo de un encargo no son reembolsables.`,
+      'tos.4': `<strong>4. Política de precios y clientes frecuentes:</strong> Mis precios son fijos, por lo que no aplican rebajas ni descuentos por ser cliente habitual. Sin embargo, como agradecimiento, en tu tercera comisión recibirás un descuento único del 30% sobre la tarifa de mi lista de precios. Incluso, existe la posibilidad de que por simpatía te regale algún chibi o sticker de forma sorpresa.`,
+      'tos.5': `<strong>5. Contenido Adulto NSFW:</strong> Si piensas pedir una comisión NSFW, por favor sé responsable y educado. Confirmas que eres mayor de edad y háblame por privado para ver más ejemplos.`,
+      'tos.6': `<strong>6. Tiempos de Entrega:</strong> El tiempo puede variar desde mínimo 1 semana hasta un máximo de 4 semanas, depende de la complejidad del dibujo o si el encargo incluye varias ilustraciones. Durante este plazo debe haber buena comunicación, porque si no respondes mis mensajes, no puedo avanzar correctamente. Por mi parte, iré enviando avances y mensajes. ¡POR FAVOR, no meter prisa! Es muy probable que esté trabajando con varias personas a la vez. Si necesitas el dibujo para una fecha concreta, debes comunicarlo antes de empezar el boceto. Si una vez iniciado el proceso sigues metiendo prisa o exiges una entrega urgente, se le aplicará un coste adicional (que varía según el tamaño del dibujo).`,
+      'tos.7': `<strong>7. Derechos y uso:</strong> La obra es tanto para uso personal como comercial, usted es libre de hacer lo que quiera. Sin embargo, queda prohibido eliminar mi firma, revender mi dibujo como uno propio, o meter mis dibujos en el entrenamiento de la IA. Como artista, tengo el derecho de publicar estos dibujos con una marca de agua grande, en mis redes o en mi portfolio, a no ser que el dibujo sea muy privado (dímelo si prefieres que sea privado).`,
+      'tos.8': `<strong>8. Métodos de pago que acepto:</strong> PayPal (en dólares), Ko-fi, Bizum (únicamente si perteneces a España), tarjetas de juegos (moneda virtual) de Roblox (Robux), y suscripción mensual de VRChat+.`,
+      'sec4.h2': `Ejemplos`,
+      'sec4.sub': `Una selección de trabajos por categoría. Haz clic en cualquier imagen para ampliarla.`,
+      'gal.nsfw': `NSFW (Color &amp; Manga)`,
+      'gal.head': `Headshots`,
+      'gal.half': `Half-Body`,
+      'gal.full': `Full-Body`,
+      'gal.sticker': `Stickers / Chibi`,
+      'footer.h2': `Redes sociales`,
+      'footer.sub': `Sígueme o escríbeme por cualquiera de estos medios.`,
+      'footer.socialsAria': `Redes sociales de Brenawin`,
+      'footer.copyright': `© Brenawin`,
+      'lightbox.aria': `Vista ampliada`,
+      'lightbox.close': `Cerrar`
+    },
+    en: {
+      title: `Brenawin — Commissions & TOS`,
+      'topbar.homeAria': `Brenawin — home`,
+      'topbar.navAria': `Sections`,
+      'nav.queHago': `What I do`,
+      'nav.precios': `Pricing`,
+      'nav.tos': `TOS`,
+      'nav.ejemplos': `Examples`,
+      'nav.redes': `Socials`,
+      'hero.pill': `Illustration &amp; commissions`,
+      'hero.intro': `Hi! I've been drawing since I was a kid and The Lion King was my big inspiration to start. In my free time I enjoy making short comics, especially with dynamics between humans and beastmen or other species, exploring the stories and bonds that arise between characters.`,
+      'hero.btnPrecios': `See prices`,
+      'hero.btnEjemplos': `See examples`,
+      'hero.btnTos': `Read TOS`,
+      'hero.scroll': `Scroll`,
+      'hero.scrollAria': `Go to the next section`,
+      'sec1.h2': `What I do`,
+      'sec1.sub': `Formats, species and styles available for your commission.`,
+      'svc.1': `Headshots`,
+      'svc.2': `Busts`,
+      'svc.3': `Half-Body`,
+      'svc.4': `Full-Body`,
+      'svc.5': `Couples`,
+      'svc.6': `Stickers (Chibi)`,
+      'svc.7': `Comic / Manga B&amp;W`,
+      'svc.8': `Humans (anime or semi-realistic)`,
+      'svc.9': `Furry / anthro`,
+      'svc.10': `Feral / animals (animated or semi-realistic)`,
+      'svc.11': `Creatures`,
+      'svc.12': `Pokémon`,
+      'svc.13': `Backgrounds (landscapes, etc.)`,
+      'svc.14': `NSFW (+18)`,
+      'svc.15': `Adaptable styles`,
+      'sec2.h2': `Price list`,
+      'sec2.sub': `Clear rates for full-color illustration and black &amp; white style.`,
+      'price.full.title': `Full render`,
+      'price.full.1': `Headshot: <span class="price-tag">$8</span> | Adding character: <span class="price-tag">$7</span>`,
+      'price.full.2': `Bust: <span class="price-tag">$12</span> | Adding character: <span class="price-tag">$6</span>`,
+      'price.full.3': `Half-Body: <span class="price-tag">$15</span> | Adding character: <span class="price-tag">$10</span>`,
+      'price.full.4': `Full-body: <span class="price-tag">$20</span> | Adding character: <span class="price-tag">$12</span> (couple NSFW <span class="price-tag">$32</span>)`,
+      'price.full.5': `Stickers (chibi): <span class="price-tag">$2</span> | Adding character: <span class="price-tag">$2,50</span>`,
+      'price.full.6': `Reference sheet (min. 2 full-body): <span class="price-tag">$40</span>`,
+      'price.full.7': `Gif chibi (eyes): <span class="price-tag">$6</span>`,
+      'price.bw.title': `Black &amp; white style (comic / manga)`,
+      'price.bw.1': `Headshot: <span class="price-tag">$5</span> | Couple: <span class="price-tag">$10</span> | Adding character: <span class="price-tag">$5</span>`,
+      'price.bw.2': `Half-body: <span class="price-tag">$8</span> | Couple: <span class="price-tag">$14</span> | Adding character: <span class="price-tag">$6</span>`,
+      'price.bw.3': `Full-body: <span class="price-tag">$10</span> | Couple: <span class="price-tag">$18</span> | Adding character: <span class="price-tag">$8</span>`,
+      'price.bw.4': `A full page — 4/5 drawing on 1 page: <span class="price-tag">$15</span>`,
+      'price.note': `Prices in USD.`,
+      'sec3.h2': `TOS`,
+      'tos.intro': `By commissioning me, you confirm that you have read and accept all the terms below:`,
+      'tos.1': `<strong>1. Payment process:</strong> A 50% payment is required once the sketch is approved and sent to continue the work. The remaining 50% will be paid upon completion, before sending the final result.`,
+      'tos.2': `<strong>2. Modifications:</strong> Major changes are only allowed during the sketch stage. Please be clear about what you want; I won't be guessing. If you request changes after coloring, you'll be charged an extra $1 per change.`,
+      'tos.3': `<strong>3. Refunds:</strong> No refunds are accepted once the 50% has been paid after the sketch. My time and effort invested in developing a commission are non-refundable.`,
+      'tos.4': `<strong>4. Pricing policy &amp; regular clients:</strong> My prices are fixed, so no reductions or discounts apply for being a regular client. However, as a thank-you, on your third commission you'll receive a one-time 30% discount on my price list rate. There's even a chance I'll gift you a chibi or sticker as a surprise out of sympathy.`,
+      'tos.5': `<strong>5. Adult NSFW content:</strong> If you plan to request an NSFW commission, please be responsible and polite. You confirm that you are of legal age and message me privately to see more examples.`,
+      'tos.6': `<strong>6. Delivery times:</strong> The time can range from a minimum of 1 week to a maximum of 4 weeks, depending on the complexity of the drawing or whether the commission includes several illustrations. During this period there must be good communication, because if you don't reply to my messages, I can't move forward properly. On my side, I'll be sending progress and messages. PLEASE do not rush me! It's very likely I'm working with several people at once. If you need the drawing by a specific date, you must let me know before the sketch starts. If once the process has started you keep rushing me or demand an urgent delivery, an additional cost will be applied (which varies according to the size of the drawing).`,
+      'tos.7': `<strong>7. Rights &amp; usage:</strong> The artwork is for both personal and commercial use; you are free to do whatever you want with it. However, it is forbidden to remove my signature, resell my drawing as your own, or feed my drawings into AI training. As the artist, I have the right to post these drawings with a large watermark, on my socials or in my portfolio, unless the drawing is very private (let me know if you prefer it to be private).`,
+      'tos.8': `<strong>8. Payment methods I accept:</strong> PayPal (in USD), Ko-fi, Bizum (only if you're in Spain), Roblox game cards (virtual currency / Robux), and a monthly VRChat+ subscription.`,
+      'sec4.h2': `Examples`,
+      'sec4.sub': `A selection of works by category. Click any image to enlarge.`,
+      'gal.nsfw': `NSFW (Color &amp; Manga)`,
+      'gal.head': `Headshots`,
+      'gal.half': `Half-Body`,
+      'gal.full': `Full-Body`,
+      'gal.sticker': `Stickers / Chibi`,
+      'footer.h2': `Social media`,
+      'footer.sub': `Follow me or message me through any of these.`,
+      'footer.socialsAria': `Brenawin's social media`,
+      'footer.copyright': `© Brenawin`,
+      'lightbox.aria': `Enlarged view`,
+      'lightbox.close': `Close`
+    }
+  };
+
+  const langBtns = document.querySelectorAll('.lang-btn');
+  let currentLang = 'es';
+  try { currentLang = localStorage.getItem('brenawin-lang') || 'es'; } catch (e) {}
+  if (!i18n[currentLang]) currentLang = 'es';
+
+  function applyLang(lang) {
+    if (!i18n[lang]) lang = 'es';
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.title = i18n[lang].title;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      const val = i18n[lang][key];
+      if (val !== undefined) el.innerHTML = val;
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const key = el.dataset.i18nAria;
+      const val = i18n[lang][key];
+      if (val !== undefined) el.setAttribute('aria-label', val);
+    });
+
+    document.querySelectorAll('img[alt]').forEach(img => {
+      if (lang === 'en') {
+        img.alt = img.alt
+          .replace(/Ejemplo/g, 'Example')
+          .replace(/Sticker Animado/g, 'Animated Sticker');
+      } else {
+        img.alt = img.alt
+          .replace(/Example/g, 'Ejemplo')
+          .replace(/Animated Sticker/g, 'Sticker Animado');
+      }
+    });
+
+    document.querySelectorAll('.img-error-note').forEach(el => {
+      const m = el.textContent.match(/(?:Falta|Missing)\s+(.+)/);
+      if (m) el.textContent = (lang === 'en' ? 'Missing ' : 'Falta ') + m[1];
+    });
+
+    langBtns.forEach(btn => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    try { localStorage.setItem('brenawin-lang', lang); } catch (e) {}
+  }
+
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+  applyLang(currentLang);
+
+  // ===== FONDO ROTATIVO =====
+  const bgImages = [
+    '64331.webp',
+    '64321.webp',
+    '53422.webp',
+    '34512.webp',
+    '78694.webp',
+    '12356.webp',
+    '58691.webp',
+    '64412.webp',
+    '66753.webp',
+    '53421.webp',
+    '54231.webp',
+    '12384.webp',
+    '94398.webp',
+    '94631.webp'
+  ];
+  const bgSlideA = document.getElementById('bgSlideA');
+  const bgSlideB = document.getElementById('bgSlideB');
+  let bgIndex = 0;
+  let activeBg = bgSlideA;
+  let inactiveBg = bgSlideB;
+
+  function loadBgInto(slide, src) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => {
+        slide.style.backgroundImage = `url('${src}')`;
+        resolve(true);
+      };
+      img.onerror = () => resolve(false);
+      img.src = src;
+    });
+  }
+
+  if (bgImages.length > 0) {
+    loadBgInto(bgSlideA, bgImages[0]).then(ok => {
+      if (ok) bgSlideA.classList.add('is-active');
+    });
+  }
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion && bgImages.length > 1) {
+    let bgBusy = false;
+    setInterval(() => {
+      if (bgBusy || document.hidden) return;
+      bgBusy = true;
+      const nextIndex = (bgIndex + 1) % bgImages.length;
+      loadBgInto(inactiveBg, bgImages[nextIndex]).then(ok => {
+        if (ok) {
+          bgIndex = nextIndex;
+          inactiveBg.classList.add('is-active');
+          activeBg.classList.remove('is-active');
+          [activeBg, inactiveBg] = [inactiveBg, activeBg];
+        }
+        bgBusy = false;
+      });
+    }, 5500);
+  }
+
+  // ===== PÉTALOS =====
+  const fallingLayer = document.getElementById('fallingLayer');
+  const forceSeason = 'auto';
+
+  function getCurrentSeason(date = new Date()) {
+    if (forceSeason !== 'auto') return forceSeason;
+
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+
+    if (month === 12 || month === 1 || month === 2 || (month === 3 && day <= 20)) return 'invierno';
+    if ((month === 3 && day >= 21) || month === 4 || month === 5 || (month === 6 && day <= 20)) return 'primavera';
+    if ((month === 6 && day >= 21) || month === 7 || month === 8 || (month === 9 && day <= 22)) return 'verano';
+    return 'otono';
+  }
+
+  const seasonConfig = {
+    invierno: {
+      symbols: ['❄️', '❅', '❆', '✨', '🤍'],
+      extraClass: 'petal--winter',
+      minDuration: 10,
+      maxDuration: 20,
+      drift: 18,
+      rotateEnd: 240
+    },
+    primavera: {
+      symbols: ['🌸', '🌷', '🌺', '💮', '🪻'],
+      extraClass: '',
+      minDuration: 9,
+      maxDuration: 19,
+      drift: 26,
+      rotateEnd: 340
+    },
+    verano: {
+      symbols: ['☀️', '✨', '🦋', '🌼', '🌻'],
+      extraClass: 'petal--summer',
+      minDuration: 10,
+      maxDuration: 19,
+      drift: 28,
+      rotateEnd: 180
+    },
+    otono: {
+      symbols: ['🍂', '🍁', '🍃', '✨', '🤎'],
+      extraClass: '',
+      minDuration: 9,
+      maxDuration: 18,
+      drift: 34,
+      rotateEnd: 400
+    }
+  };
+
+  const activeSeason = seasonConfig[getCurrentSeason()] || seasonConfig.invierno;
+  const count = window.innerWidth < 600 ? 14 : 22;
+
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'petal' + (activeSeason.extraClass ? ' ' + activeSeason.extraClass : '');
+    el.textContent = activeSeason.symbols[i % activeSeason.symbols.length];
+    el.style.left = (Math.random() * 100) + '%';
+    el.style.fontSize = (18 + Math.random() * 14) + 'px';
+    el.style.opacity = (0.38 + Math.random() * 0.38).toFixed(2);
+    el.style.setProperty('--drift-x', ((Math.random() > 0.5 ? 1 : -1) * (14 + Math.random() * activeSeason.drift)) + 'px');
+    el.style.setProperty('--rot-mid', (activeSeason.rotateEnd * 0.48) + 'deg');
+    el.style.setProperty('--rot-end', activeSeason.rotateEnd + 'deg');
+    el.style.animationDuration = (activeSeason.minDuration + Math.random() * (activeSeason.maxDuration - activeSeason.minDuration)) + 's';
+    el.style.animationDelay = (-Math.random() * 15) + 's';
+    fallingLayer.appendChild(el);
+  }
+
+  // ===== TOPBAR SCROLL =====
+  const topbar = document.getElementById('topbar');
+  const onScroll = () => {
+    topbar.classList.toggle('is-scrolled', window.scrollY > 40);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ===== REVEAL =====
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    revealEls.forEach(el => observer.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // ===== LIGHTBOX =====
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  document.querySelectorAll('.shot-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      lightboxImg.src = btn.dataset.src;
+      lightboxImg.alt = btn.dataset.alt || '';
+      lightbox.classList.add('is-open');
+    });
+  });
+
+  const closeLightbox = () => {
+    lightbox.classList.remove('is-open');
+    lightboxImg.src = '';
+  };
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+  });
+</script>
+</body>
+</html>
