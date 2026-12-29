@@ -798,6 +798,11 @@
     transition: filter 0.25s ease;
   }
 
+  .social i {
+    font-size: 20px;
+    line-height: 1;
+  }
+
   .social:hover,
   .social:focus-visible {
     transform: translateY(-4px) scale(1.04);
@@ -832,6 +837,127 @@
     text-transform: uppercase;
     color: var(--ink-soft);
     opacity: 0.75;
+  }
+
+  /* ===== APARTADO SECRETO ===== */
+  .secret-zone {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .secret-toggle {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(184, 143, 212, 0.45);
+    background: rgba(255, 252, 255, 0.7);
+    color: var(--violet-deep);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    opacity: 0.7;
+    transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .secret-toggle:hover,
+  .secret-toggle:focus-visible,
+  .secret-toggle.is-open {
+    opacity: 1;
+    transform: translateY(-2px);
+    background: rgba(255, 252, 255, 0.92);
+    outline: none;
+  }
+
+  .secret-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .secret-panel[hidden],
+  .secret-form[hidden],
+  .secret-socials[hidden] {
+    display: none !important;
+  }
+
+  .secret-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .secret-input {
+    width: min(240px, 72vw);
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(184, 143, 212, 0.5);
+    background: rgba(255, 252, 255, 0.9);
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .secret-input:focus {
+    border-color: var(--violet);
+    box-shadow: 0 0 0 3px rgba(139, 86, 196, 0.15);
+  }
+
+  .secret-btn {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #a674cf, #7d47b3);
+    color: #fff;
+    font-family: "Manrope", sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    box-shadow: 0 6px 16px rgba(90, 47, 138, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .secret-btn:hover,
+  .secret-btn:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(90, 47, 138, 0.32);
+    outline: none;
+  }
+
+  .secret-msg {
+    margin: 0;
+    min-height: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #a3375c;
+  }
+
+  .secret-msg.is-ok {
+    color: #3f7a4a;
+  }
+
+  .secret-socials {
+    margin-top: 2px;
+  }
+
+  .secret-note {
+    margin: 0 0 12px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0.85;
   }
 
   .lightbox {
@@ -1425,9 +1551,6 @@
         <a class="social" href="https://www.instagram.com/brenawin_?hvrq=MTF1YmE2MWtrbHZlNA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
           <img src="https://cdn.simpleicons.org/instagram/5a2f8a" alt="Instagram" loading="lazy">
         </a>
-        <a class="social" href="https://www.pixiv.net/en/users/118639792" target="_blank" rel="noopener noreferrer" aria-label="Pixiv" title="Pixiv">
-          <img src="https://cdn.simpleicons.org/pixiv/5a2f8a" alt="Pixiv" loading="lazy">
-        </a>
         <a class="social" href="https://www.roblox.com/es/users/9367375988/profile" target="_blank" rel="noopener noreferrer" aria-label="Roblox" title="Roblox">
           <img src="https://cdn.simpleicons.org/roblox/5a2f8a" alt="Roblox" loading="lazy">
         </a>
@@ -1440,6 +1563,30 @@
       </nav>
       <a class="footer-mail" href="mailto:cirilladelasnievesleona19@gmail.com">cirilladelasnievesleona19@gmail.com</a>
       <p class="copyright" data-i18n="footer.copyright">© Brenawin</p>
+
+      <div class="secret-zone" id="secretZone">
+        <button type="button" class="secret-toggle" id="secretToggle" aria-expanded="false" aria-controls="secretPanel" aria-label="Abrir apartado privado" data-i18n-aria="secret.toggleAria">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        </button>
+        <div class="secret-panel" id="secretPanel" hidden>
+          <form class="secret-form" id="secretForm" autocomplete="off">
+            <input type="password" class="secret-input" id="secretInput" placeholder="Contraseña" aria-label="Contraseña" data-i18n-placeholder="secret.placeholder" data-i18n-aria="secret.placeholder">
+            <button type="submit" class="secret-btn" data-i18n="secret.unlock">Entrar</button>
+          </form>
+          <p class="secret-msg" id="secretMsg" role="status" aria-live="polite"></p>
+          <div class="secret-socials" id="secretSocials" hidden>
+            <p class="secret-note" data-i18n="secret.note">Contenido +18 · NSFW</p>
+            <nav class="socials" aria-label="Redes NSFW" data-i18n-aria="secret.socialsAria">
+              <a class="social" href="https://www.pixiv.net/en/users/118639792" target="_blank" rel="noopener noreferrer" aria-label="Pixiv" title="Pixiv">
+                <img src="https://cdn.simpleicons.org/pixiv/5a2f8a" alt="Pixiv" loading="lazy">
+              </a>
+              <a class="social" href="https://x.com/diligence_NBLE" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
+                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
     </footer>
   </div>
 </main>
@@ -1524,6 +1671,13 @@
       'footer.sub': `Sígueme o escríbeme por cualquiera de estos medios.`,
       'footer.socialsAria': `Redes sociales de Brenawin`,
       'footer.copyright': `© Brenawin`,
+      'secret.toggleAria': `Abrir apartado privado`,
+      'secret.placeholder': `Contraseña`,
+      'secret.unlock': `Entrar`,
+      'secret.wrong': `Contraseña incorrecta`,
+      'secret.ok': `Acceso concedido`,
+      'secret.note': `Contenido +18 · NSFW`,
+      'secret.socialsAria': `Redes NSFW`,
       'lightbox.aria': `Vista ampliada`,
       'lightbox.close': `Cerrar`
     },
@@ -1597,6 +1751,13 @@
       'footer.sub': `Follow me or message me through any of these.`,
       'footer.socialsAria': `Brenawin's social media`,
       'footer.copyright': `© Brenawin`,
+      'secret.toggleAria': `Open private section`,
+      'secret.placeholder': `Password`,
+      'secret.unlock': `Enter`,
+      'secret.wrong': `Wrong password`,
+      'secret.ok': `Access granted`,
+      'secret.note': `+18 · NSFW content`,
+      'secret.socialsAria': `NSFW socials`,
       'lightbox.aria': `Enlarged view`,
       'lightbox.close': `Close`
     }
@@ -1625,6 +1786,12 @@
       if (val !== undefined) el.setAttribute('aria-label', val);
     });
 
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.dataset.i18nPlaceholder;
+      const val = i18n[lang][key];
+      if (val !== undefined) el.setAttribute('placeholder', val);
+    });
+
     document.querySelectorAll('img[alt]').forEach(img => {
       if (lang === 'en') {
         img.alt = img.alt
@@ -1641,6 +1808,12 @@
       const m = el.textContent.match(/(?:Falta|Missing)\s+(.+)/);
       if (m) el.textContent = (lang === 'en' ? 'Missing ' : 'Falta ') + m[1];
     });
+
+    const secretMsgEl = document.getElementById('secretMsg');
+    if (secretMsgEl && secretMsgEl.textContent) {
+      const key = secretMsgEl.classList.contains('is-ok') ? 'secret.ok' : 'secret.wrong';
+      secretMsgEl.textContent = i18n[lang][key];
+    }
 
     langBtns.forEach(btn => {
       const active = btn.dataset.lang === lang;
@@ -1834,6 +2007,68 @@
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+  });
+
+  // ===== APARTADO SECRETO =====
+  const secretToggle = document.getElementById('secretToggle');
+  const secretPanel = document.getElementById('secretPanel');
+  const secretForm = document.getElementById('secretForm');
+  const secretInput = document.getElementById('secretInput');
+  const secretMsg = document.getElementById('secretMsg');
+  const secretSocials = document.getElementById('secretSocials');
+  const secretIcon = secretToggle.querySelector('i');
+
+  // Contraseña reconstruida desde códigos de carácter (no en texto plano)
+  const SECRET_CODES = [48, 52, 55, 55, 55, 50, 48, 49, 53, 77, 50, 48, 49, 56];
+
+  let secretUnlocked = false;
+  try { secretUnlocked = sessionStorage.getItem('brenawin-secret') === '1'; } catch (e) {}
+
+  function setSecretIcon(unlocked) {
+    if (secretIcon) {
+      secretIcon.className = unlocked ? 'fa-solid fa-lock-open' : 'fa-solid fa-lock';
+    }
+  }
+
+  function showSecretPanel(show) {
+    secretPanel.hidden = !show;
+    secretToggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+    secretToggle.classList.toggle('is-open', show);
+    if (show && !secretUnlocked) {
+      setTimeout(() => { try { secretInput.focus(); } catch (e) {} }, 40);
+    }
+  }
+
+  if (secretUnlocked) {
+    secretForm.hidden = true;
+    secretSocials.hidden = false;
+    setSecretIcon(true);
+  }
+
+  secretToggle.addEventListener('click', () => {
+    showSecretPanel(secretPanel.hidden);
+  });
+
+  secretForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const entered = (secretInput.value || '').trim();
+    const expected = String.fromCharCode.apply(null, SECRET_CODES);
+
+    if (entered === expected) {
+      secretUnlocked = true;
+      secretForm.hidden = true;
+      secretSocials.hidden = false;
+      setSecretIcon(true);
+      secretMsg.textContent = i18n[currentLang]['secret.ok'] || '';
+      secretMsg.classList.add('is-ok');
+      secretInput.value = '';
+      try { sessionStorage.setItem('brenawin-secret', '1'); } catch (err) {}
+    } else {
+      secretMsg.textContent = i18n[currentLang]['secret.wrong'] || '';
+      secretMsg.classList.remove('is-ok');
+      secretInput.value = '';
+      try { secretInput.focus(); } catch (err) {}
+    }
   });
 </script>
 </body>
