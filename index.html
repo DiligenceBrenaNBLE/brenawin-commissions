@@ -435,6 +435,8 @@
     position: relative;
   }
 
+  #nsfw-gallery[hidden] { display: none !important; }
+
   .section-head {
     text-align: center;
     margin-bottom: clamp(20px, 3vw, 30px);
@@ -848,6 +850,17 @@
     gap: 10px;
   }
 
+  .secret-label {
+    font-family: "Manrope", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--violet-deep);
+    opacity: 0.85;
+    margin-bottom: 2px;
+  }
+
   .secret-toggle {
     width: 38px;
     height: 38px;
@@ -1244,19 +1257,19 @@
       <div class="gallery-wrap">
         <div class="shot">
           <button type="button" class="shot-btn" data-src="91017.webp" data-alt="NSFW Ejemplo 1">
-            <img src="91017.webp" alt="NSFW Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="91017.webp" alt="NSFW Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 91017.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="91018.webp" data-alt="NSFW Ejemplo 2">
-            <img src="91018.webp" alt="NSFW Ejemplo 2" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="91018.webp" alt="NSFW Ejemplo 2" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 91018.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="91019.webp" data-alt="NSFW Ejemplo 3">
-            <img src="91019.webp" alt="NSFW Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="91019.webp" alt="NSFW Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 91019.webp</p>
         </div>
@@ -1266,39 +1279,51 @@
       <div class="gallery-wrap">
         <div class="shot">
           <button type="button" class="shot-btn" data-src="43016.webp" data-alt="Headshot Ejemplo 1">
-            <img src="43016.webp" alt="Headshot Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="43016.webp" alt="Headshot Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 43016.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="24083.webp" data-alt="Headshot Ejemplo 2">
-            <img src="24083.webp" alt="Headshot Ejemplo 2" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="24083.webp" alt="Headshot Ejemplo 2" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 24083.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="52520.webp" data-alt="Headshot Ejemplo 3">
-            <img src="52520.webp" alt="Headshot Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="52520.webp" alt="Headshot Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 52520.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="77017.webp" data-alt="Headshot Ejemplo 4">
-            <img src="77017.webp" alt="Headshot Ejemplo 4" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="77017.webp" alt="Headshot Ejemplo 4" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 77017.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="52511.webp" data-alt="Headshot Ejemplo 5">
-            <img src="52511.webp" alt="Headshot Ejemplo 5" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="52511.webp" alt="Headshot Ejemplo 5" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 52511.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="91040.webp" data-alt="Headshot Ejemplo 6">
-            <img src="91040.webp" alt="Headshot Ejemplo 6" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="91040.webp" alt="Headshot Ejemplo 6" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 91040.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95274.webp" data-alt="Headshot Ejemplo 7">
+            <img src="95274.webp" alt="Headshot Ejemplo 7" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95274.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95296.webp" data-alt="Headshot Ejemplo 8">
+            <img src="95296.webp" alt="Headshot Ejemplo 8" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95296.webp</p>
         </div>
       </div>
 
@@ -1306,67 +1331,67 @@
       <div class="gallery-wrap">
         <div class="shot">
           <button type="button" class="shot-btn" data-src="IMG_6396.webp" data-alt="Half-Body Ejemplo 1">
-            <img src="IMG_6396.webp" alt="Half-Body Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="IMG_6396.webp" alt="Half-Body Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta IMG_6396.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="IMG_6375.webp" data-alt="Half-Body Ejemplo 2">
-            <img src="IMG_6375.webp" alt="Half-Body Ejemplo 2" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="IMG_6375.webp" alt="Half-Body Ejemplo 2" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta IMG_6375.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="IMG_6374.webp" data-alt="Half-Body Ejemplo 3">
-            <img src="IMG_6374.webp" alt="Half-Body Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="IMG_6374.webp" alt="Half-Body Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta IMG_6374.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="IMG_6372.webp" data-alt="Half-Body Ejemplo 4">
-            <img src="IMG_6372.webp" alt="Half-Body Ejemplo 4" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="IMG_6372.webp" alt="Half-Body Ejemplo 4" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta IMG_6372.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="IMG_6181.webp" data-alt="Half-Body Ejemplo 5">
-            <img src="IMG_6181.webp" alt="Half-Body Ejemplo 5" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="IMG_6181.webp" alt="Half-Body Ejemplo 5" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta IMG_6181.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="IMG_5359.webp" data-alt="Half-Body Ejemplo 6">
-            <img src="IMG_5359.webp" alt="Half-Body Ejemplo 6" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="IMG_5359.webp" alt="Half-Body Ejemplo 6" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta IMG_5359.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="IMG_4534.webp" data-alt="Half-Body Ejemplo 7">
-            <img src="IMG_4534.webp" alt="Half-Body Ejemplo 7" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="IMG_4534.webp" alt="Half-Body Ejemplo 7" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta IMG_4534.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="IMG_4533.webp" data-alt="Half-Body Ejemplo 8">
-            <img src="IMG_4533.webp" alt="Half-Body Ejemplo 8" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="IMG_4533.webp" alt="Half-Body Ejemplo 8" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta IMG_4533.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="52515.webp" data-alt="Half-Body Ejemplo 9">
-            <img src="52515.webp" alt="Half-Body Ejemplo 9" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="52515.webp" alt="Half-Body Ejemplo 9" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 52515.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="40536.webp" data-alt="Half-Body Ejemplo 10">
-            <img src="40536.webp" alt="Half-Body Ejemplo 10" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="40536.webp" alt="Half-Body Ejemplo 10" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 40536.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="52513.webp" data-alt="Half-Body Ejemplo 11">
-            <img src="52513.webp" alt="Half-Body Ejemplo 11" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="52513.webp" alt="Half-Body Ejemplo 11" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 52513.webp</p>
         </div>
@@ -1376,75 +1401,93 @@
       <div class="gallery-wrap">
         <div class="shot">
           <button type="button" class="shot-btn" data-src="45179.webp" data-alt="Full-Body Ejemplo 1">
-            <img src="45179.webp" alt="Full-Body Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="45179.webp" alt="Full-Body Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 45179.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="50311.webp" data-alt="Full-Body Ejemplo 2">
-            <img src="50311.webp" alt="Full-Body Ejemplo 2" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="50311.webp" alt="Full-Body Ejemplo 2" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 50311.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="40539.webp" data-alt="Full-Body Ejemplo 3">
-            <img src="40539.webp" alt="Full-Body Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="40539.webp" alt="Full-Body Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 40539.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="40498.webp" data-alt="Full-Body Ejemplo 4">
-            <img src="40498.webp" alt="Full-Body Ejemplo 4" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="40498.webp" alt="Full-Body Ejemplo 4" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 40498.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="24078.webp" data-alt="Full-Body Ejemplo 5">
-            <img src="24078.webp" alt="Full-Body Ejemplo 5" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="24078.webp" alt="Full-Body Ejemplo 5" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 24078.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="24079.webp" data-alt="Full-Body Ejemplo 6">
-            <img src="24079.webp" alt="Full-Body Ejemplo 6" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="24079.webp" alt="Full-Body Ejemplo 6" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 24079.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="68314.webp" data-alt="Full-Body Ejemplo 7">
-            <img src="68314.webp" alt="Full-Body Ejemplo 7" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="68314.webp" alt="Full-Body Ejemplo 7" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 68314.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="67844.webp" data-alt="Full-Body Ejemplo 8">
-            <img src="67844.webp" alt="Full-Body Ejemplo 8" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="67844.webp" alt="Full-Body Ejemplo 8" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 67844.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="91045.webp" data-alt="Full-Body Ejemplo 9">
-            <img src="91045.webp" alt="Full-Body Ejemplo 9" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="91045.webp" alt="Full-Body Ejemplo 9" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 91045.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="72169.webp" data-alt="Full-Body Ejemplo 10">
-            <img src="72169.webp" alt="Full-Body Ejemplo 10" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="72169.webp" alt="Full-Body Ejemplo 10" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 72169.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="45413.webp" data-alt="Full-Body Ejemplo 11">
-            <img src="45413.webp" alt="Full-Body Ejemplo 11" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="45413.webp" alt="Full-Body Ejemplo 11" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 45413.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="52516.webp" data-alt="Full-Body Ejemplo 12">
-            <img src="52516.webp" alt="Full-Body Ejemplo 12" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="52516.webp" alt="Full-Body Ejemplo 12" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 52516.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95276.webp" data-alt="Full-Body Ejemplo 13">
+            <img src="95276.webp" alt="Full-Body Ejemplo 13" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95276.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95285.webp" data-alt="Full-Body Ejemplo 14">
+            <img src="95285.webp" alt="Full-Body Ejemplo 14" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95285.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95295.webp" data-alt="Full-Body Ejemplo 15">
+            <img src="95295.webp" alt="Full-Body Ejemplo 15" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95295.webp</p>
         </div>
       </div>
 
@@ -1452,79 +1495,79 @@
       <div class="gallery-wrap">
         <div class="shot">
           <button type="button" class="shot-btn" data-src="73387.webp" data-alt="Sticker Ejemplo 1">
-            <img src="73387.webp" alt="Sticker Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="73387.webp" alt="Sticker Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 73387.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="79651.gif" data-alt="Sticker Animado (GIF)">
-            <img src="79651.gif" alt="Sticker Animado (GIF)" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="79651.gif" alt="Sticker Animado (GIF)" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 79651.gif</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="73389.webp" data-alt="Sticker Ejemplo 3">
-            <img src="73389.webp" alt="Sticker Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="73389.webp" alt="Sticker Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 73389.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="84214.webp" data-alt="Sticker Ejemplo 4">
-            <img src="84214.webp" alt="Sticker Ejemplo 4" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="84214.webp" alt="Sticker Ejemplo 4" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 84214.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="82874.webp" data-alt="Sticker Ejemplo 5">
-            <img src="82874.webp" alt="Sticker Ejemplo 5" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="82874.webp" alt="Sticker Ejemplo 5" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 82874.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="81241.webp" data-alt="Sticker Ejemplo 6">
-            <img src="81241.webp" alt="Sticker Ejemplo 6" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="81241.webp" alt="Sticker Ejemplo 6" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 81241.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="40545.webp" data-alt="Sticker Ejemplo 7">
-            <img src="40545.webp" alt="Sticker Ejemplo 7" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="40545.webp" alt="Sticker Ejemplo 7" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 40545.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="74567.webp" data-alt="Sticker Ejemplo 8">
-            <img src="74567.webp" alt="Sticker Ejemplo 8" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="74567.webp" alt="Sticker Ejemplo 8" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 74567.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="73384.webp" data-alt="Sticker Ejemplo 9">
-            <img src="73384.webp" alt="Sticker Ejemplo 9" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="73384.webp" alt="Sticker Ejemplo 9" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 73384.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="79601.webp" data-alt="Sticker Ejemplo 10">
-            <img src="79601.webp" alt="Sticker Ejemplo 10" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="79601.webp" alt="Sticker Ejemplo 10" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 79601.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="81243.webp" data-alt="Sticker Ejemplo 11">
-            <img src="81243.webp" alt="Sticker Ejemplo 11" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="81243.webp" alt="Sticker Ejemplo 11" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 81243.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="73388.webp" data-alt="Sticker Ejemplo 12">
-            <img src="73388.webp" alt="Sticker Ejemplo 12" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="73388.webp" alt="Sticker Ejemplo 12" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 73388.webp</p>
         </div>
         <div class="shot">
           <button type="button" class="shot-btn" data-src="75142.webp" data-alt="Sticker Ejemplo 13">
-            <img src="75142.webp" alt="Sticker Ejemplo 13" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <img src="75142.webp" alt="Sticker Ejemplo 13" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
           </button>
           <p class="img-error-note">Falta 75142.webp</p>
         </div>
@@ -1565,6 +1608,7 @@
       <p class="copyright" data-i18n="footer.copyright">© Brenawin</p>
 
       <div class="secret-zone" id="secretZone">
+        <span class="secret-label" data-i18n="secret.label">NSFW</span>
         <button type="button" class="secret-toggle" id="secretToggle" aria-expanded="false" aria-controls="secretPanel" aria-label="Abrir apartado privado" data-i18n-aria="secret.toggleAria">
           <i class="fa-solid fa-lock" aria-hidden="true"></i>
         </button>
@@ -1580,6 +1624,9 @@
               <a class="social" href="https://www.pixiv.net/en/users/118639792" target="_blank" rel="noopener noreferrer" aria-label="Pixiv" title="Pixiv">
                 <img src="https://cdn.simpleicons.org/pixiv/5a2f8a" alt="Pixiv" loading="lazy">
               </a>
+              <a class="social" href="https://www.deviantart.com/diligencenble" target="_blank" rel="noopener noreferrer" aria-label="DeviantArt" title="DeviantArt">
+                <img src="https://cdn.simpleicons.org/deviantart/5a2f8a" alt="DeviantArt" loading="lazy">
+              </a>
               <a class="social" href="https://x.com/diligence_NBLE" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
                 <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
               </a>
@@ -1588,6 +1635,130 @@
         </div>
       </div>
     </footer>
+
+    <section id="nsfw-gallery" class="section reveal" hidden>
+      <div class="section-head">
+        <span class="eyebrow">NSFW</span>
+        <h2 data-i18n="gal.secret.h2">Galería NSFW</h2>
+        <p class="section-sub" data-i18n="gal.secret.sub">Contenido +18. Haz clic en cualquier imagen para ampliarla.</p>
+      </div>
+      <div class="gallery-wrap">
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95291.webp" data-alt="NSFW Ejemplo 1">
+            <img src="95291.webp" alt="NSFW Ejemplo 1" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95291.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95292.webp" data-alt="NSFW Ejemplo 2">
+            <img src="95292.webp" alt="NSFW Ejemplo 2" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95292.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95293.webp" data-alt="NSFW Ejemplo 3">
+            <img src="95293.webp" alt="NSFW Ejemplo 3" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95293.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95294.webp" data-alt="NSFW Ejemplo 4">
+            <img src="95294.webp" alt="NSFW Ejemplo 4" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95294.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95297.webp" data-alt="NSFW Ejemplo 5">
+            <img src="95297.webp" alt="NSFW Ejemplo 5" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95297.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95298.webp" data-alt="NSFW Ejemplo 6">
+            <img src="95298.webp" alt="NSFW Ejemplo 6" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95298.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95299.webp" data-alt="NSFW Ejemplo 7">
+            <img src="95299.webp" alt="NSFW Ejemplo 7" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95299.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95279.webp" data-alt="NSFW Ejemplo 8">
+            <img src="95279.webp" alt="NSFW Ejemplo 8" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95279.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95280.webp" data-alt="NSFW Ejemplo 9">
+            <img src="95280.webp" alt="NSFW Ejemplo 9" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95280.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95282.webp" data-alt="NSFW Ejemplo 10">
+            <img src="95282.webp" alt="NSFW Ejemplo 10" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95282.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95283.webp" data-alt="NSFW Ejemplo 11">
+            <img src="95283.webp" alt="NSFW Ejemplo 11" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95283.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95284.webp" data-alt="NSFW Ejemplo 12">
+            <img src="95284.webp" alt="NSFW Ejemplo 12" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95284.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95286.webp" data-alt="NSFW Ejemplo 13">
+            <img src="95286.webp" alt="NSFW Ejemplo 13" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95286.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95287.webp" data-alt="NSFW Ejemplo 14">
+            <img src="95287.webp" alt="NSFW Ejemplo 14" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95287.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95289.webp" data-alt="NSFW Ejemplo 15">
+            <img src="95289.webp" alt="NSFW Ejemplo 15" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95289.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95290.webp" data-alt="NSFW Ejemplo 16">
+            <img src="95290.webp" alt="NSFW Ejemplo 16" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95290.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95275.webp" data-alt="NSFW Ejemplo 17">
+            <img src="95275.webp" alt="NSFW Ejemplo 17" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95275.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95277.webp" data-alt="NSFW Ejemplo 18">
+            <img src="95277.webp" alt="NSFW Ejemplo 18" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95277.webp</p>
+        </div>
+        <div class="shot">
+          <button type="button" class="shot-btn" data-src="95278.webp" data-alt="NSFW Ejemplo 19">
+            <img src="95278.webp" alt="NSFW Ejemplo 19" loading="lazy" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block'">
+          </button>
+          <p class="img-error-note">Falta 95278.webp</p>
+        </div>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -1667,10 +1838,13 @@
       'gal.half': `Half-Body`,
       'gal.full': `Full-Body`,
       'gal.sticker': `Stickers / Chibi`,
+      'gal.secret.h2': `Galería NSFW`,
+      'gal.secret.sub': `Contenido +18. Haz clic en cualquier imagen para ampliarla.`,
       'footer.h2': `Redes sociales`,
       'footer.sub': `Sígueme o escríbeme por cualquiera de estos medios.`,
       'footer.socialsAria': `Redes sociales de Brenawin`,
       'footer.copyright': `© Brenawin`,
+      'secret.label': `NSFW`,
       'secret.toggleAria': `Abrir apartado privado`,
       'secret.placeholder': `Contraseña`,
       'secret.unlock': `Entrar`,
@@ -1747,10 +1921,13 @@
       'gal.half': `Half-Body`,
       'gal.full': `Full-Body`,
       'gal.sticker': `Stickers / Chibi`,
+      'gal.secret.h2': `NSFW Gallery`,
+      'gal.secret.sub': `+18 content. Click any image to enlarge.`,
       'footer.h2': `Social media`,
       'footer.sub': `Follow me or message me through any of these.`,
       'footer.socialsAria': `Brenawin's social media`,
       'footer.copyright': `© Brenawin`,
+      'secret.label': `NSFW`,
       'secret.toggleAria': `Open private section`,
       'secret.placeholder': `Password`,
       'secret.unlock': `Enter`,
@@ -2017,6 +2194,7 @@
   const secretMsg = document.getElementById('secretMsg');
   const secretSocials = document.getElementById('secretSocials');
   const secretIcon = secretToggle.querySelector('i');
+  const nsfwGallery = document.getElementById('nsfw-gallery');
 
   // Contraseña reconstruida desde códigos de carácter (no en texto plano)
   const SECRET_CODES = [48, 52, 55, 55, 55, 50, 48, 49, 53, 77, 50, 48, 49, 56];
@@ -2039,10 +2217,17 @@
     }
   }
 
+  function showNsfwGallery() {
+    if (!nsfwGallery) return;
+    nsfwGallery.hidden = false;
+    nsfwGallery.classList.add('is-visible');
+  }
+
   if (secretUnlocked) {
     secretForm.hidden = true;
     secretSocials.hidden = false;
     setSecretIcon(true);
+    showNsfwGallery();
   }
 
   secretToggle.addEventListener('click', () => {
@@ -2063,6 +2248,13 @@
       secretMsg.classList.add('is-ok');
       secretInput.value = '';
       try { sessionStorage.setItem('brenawin-secret', '1'); } catch (err) {}
+
+      showNsfwGallery();
+      if (nsfwGallery) {
+        setTimeout(() => {
+          try { nsfwGallery.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+        }, 150);
+      }
     } else {
       secretMsg.textContent = i18n[currentLang]['secret.wrong'] || '';
       secretMsg.classList.remove('is-ok');
